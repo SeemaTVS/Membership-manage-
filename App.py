@@ -1,4 +1,9 @@
-<!DOCTYPE html>
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(page_title="Seema TVS Member Register", layout="wide")
+
+html_code = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -266,4 +271,6 @@ setStatus(sync.url?'':'Not connected. Data is only in this browser');
 flush();
 </script>
 </body>
-</html>
+</html>"""
+
+components.html(html_code, height=950, scrolling=True)
