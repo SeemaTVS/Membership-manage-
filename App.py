@@ -1,9 +1,4 @@
-import streamlit as st
-import streamlit.components.v1 as components
-
-st.set_page_config(page_title="Seema TVS Member Register", layout="wide")
-
-html_code = r"""<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +7,9 @@ html_code = r"""<!DOCTYPE html>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f2ee;color:#1a1a18}
-header{background:#1a1a18;color:#fff;padding:14px 16px;border-bottom:4px solid #fac775}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1a1a18;color:#fff;padding:14px 16px;margin-bottom:8px}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:conic-gradient(#fac775 25%,transparent 0 50%,#fac775 0 75%,transparent 0) 0 0/8px 8px}
+header button{background:#fac775;color:#412402;border-color:#fac775;font-weight:600;white-space:nowrap}
 h1{margin:0;font-size:19px;font-weight:600}
 header small{color:#b4b2a9}
 main{max-width:720px;margin:0 auto;padding:12px}
@@ -50,10 +47,47 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .note{font-size:13px;color:#5f5e5a}
 a{color:inherit}
 @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+button{transition:transform .15s,opacity .15s}
+button:active{transform:scale(.97)}
+.m{animation:rise .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.cc{--bg:#1a1a18;--acc:#ef9f27;--ring:#b4b2a9;--tt:#fff;--sub:#b4b2a9;--pill:#f1efe8;--pt:#1a1a18;--band:#2c2c2a;--ck:#888780;--ft:#d3d1c7;--line:#888780;
+  container-type:inline-size;position:relative;overflow:hidden;width:min(92vw,420px);aspect-ratio:340/214;border-radius:14px;background:var(--bg);color:#fff;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.cc.Gold{--bg:#6b1020;--acc:#fac775;--ring:#fac775;--tt:#fac775;--sub:#f4c0d1;--pill:#fac775;--pt:#412402;--band:#4a0b16;--ck:#fac775;--ft:#fac775;--line:#ba7517}
+.cc.Basic{--bg:#444441;--acc:#b4b2a9;--band:#2c2c2a;--line:#888780}
+.cc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);animation:shine 4s 1s infinite}
+.cc .deco{position:absolute;inset:0;width:100%;height:100%}
+.rg{fill:none;stroke:var(--ring);stroke-width:1.5;opacity:.18}
+.sp{fill:var(--acc);opacity:.7}
+.hd{position:absolute;left:5.9cqw;right:5.9cqw;top:5cqw;display:flex;justify-content:space-between}
+.ti{display:block;font-size:5.9cqw;line-height:1.1;color:var(--tt)}
+.su{display:block;font-size:3.5cqw;color:var(--sub)}
+.ln{width:12.4cqw;height:.7cqw;background:var(--acc);margin-top:2cqw}
+.pill{display:inline-block;background:var(--pill);color:var(--pt);font-style:normal;font-weight:700;font-size:3.8cqw;padding:1.2cqw 4cqw;border-radius:99px}
+.no{display:block;text-align:right;font-size:3.2cqw;color:var(--sub);margin-top:1.5cqw}
+.bn{position:absolute;left:5.9cqw;top:23cqw;margin:0;padding:0;list-style:none;font-size:3.5cqw;line-height:1.45}
+.fl{position:absolute;left:5.9cqw;right:5.9cqw;top:42cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw 4cqw}
+.fl div{display:flex;gap:2cqw;align-items:baseline;min-height:5cqw;border-bottom:.3cqw solid var(--line)}
+.fl .w{grid-column:1/-1}
+.fl small{font-size:3.2cqw;color:var(--sub)}
+.fl b{font-size:3.5cqw}
+.ft{position:absolute;left:0;right:0;bottom:0;height:8.8cqw;background:var(--band);color:var(--ft);text-align:center;font-size:3.2cqw;padding-top:3.4cqw}
+.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:2.35cqw;background:conic-gradient(var(--ck) 25%,transparent 0 50%,var(--ck) 0 75%,transparent 0) 0 0/2.35cqw 2.35cqw}
+#ov{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;gap:18px;padding:56px 16px 32px;overflow:auto;background:#141413;color:#fff;text-align:center}
+#ov.on{display:flex}
+#ov h2{margin:0;font-size:22px}
+#ov .lead{margin:0;color:#b4b2a9}
+#ov .x{position:fixed;top:12px;right:12px}
+.plan{animation:rise .7s var(--d,0s) both}
+.pr{margin-top:10px;color:#b4b2a9}
+.pr b{font-size:26px;color:#fac775}
+.pr span{display:block;font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Seema TVS member register</h1><small>Service cards: Basic, Member, Gold</small></header>
+<header><div><h1>Seema TVS member register</h1><small>Service cards: Basic, Member, Gold</small></div><button id="plans" type="button">Show plans</button></header>
 <main>
 <div id="warn" class="warn" hidden></div>
 <div class="stats" id="stats"></div>
@@ -96,11 +130,12 @@ a{color:inherit}
 <p class="note">Members are saved in this browser and, once connected, in your Google Sheet, which updates every 30 seconds and after each change. Changes made while offline are sent when the internet returns. A weekly backup file is still a good idea. Never upload backups to a public GitHub repository, because they contain phone numbers.</p>
 </div>
 </main>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Card view"></div>
 
 <script>
 /* ---- Settings: change prices and rules here ---- */
 const CFG={
-  prices:{Basic:{new:0,renew:0,late:0},Member:{new:499,renew:449,late:499},Gold:{new:749,renew:699,late:749}},
+  prices:{Basic:{new:0,renew:0,late:0},Member:{new:499,renew:449,late:499},Gold:{new:899,renew:849,late:899}},
   prefix:{Basic:'SB',Member:'SM',Gold:'SG'},
   graceDays:0,   // days after expiry that still count as an on-time renewal
   soonDays:30    // "expiring soon" window
@@ -129,7 +164,7 @@ function card(m){const[s,c]=status(m);
   return `<div class="m ${m.tier}"><div class="top"><b>${esc(m.name)}</b><span class="tag ${m.tier}">${m.tier}</span></div>
   <div class="meta"><span>Card ${esc(m.card)}</span><span>Bike ${esc(m.bike)}</span><a href="tel:${esc(m.phone)}">${esc(m.phone)}</a></div>
   <div class="meta"><span>Valid till ${m.expiry}</span><span class="st ${c}">${s}</span><span>Visits: ${m.visits}</span></div>
-  <div class="acts"><button data-a="renew" data-id="${m.id}">Renew</button><button class="sec" data-a="visit" data-id="${m.id}">Add visit</button><button class="sec" data-a="del" data-id="${m.id}">Delete</button></div></div>`}
+  <div class="acts"><button data-a="renew" data-id="${m.id}">Renew</button><button class="sec" data-a="view" data-id="${m.id}">View card</button><button class="sec" data-a="visit" data-id="${m.id}">Add visit</button><button class="sec" data-a="del" data-id="${m.id}">Delete</button></div></div>`}
 
 function render(){
   const ms=db.members,mo=today().slice(0,7);
@@ -164,6 +199,7 @@ function renew(m){
 $('#list').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const m=db.members.find(x=>x.id===b.dataset.id);if(!m)return;
+  if(b.dataset.a==='view'){showCard(m);return}
   if(b.dataset.a==='visit'){m.visits++;q({a:'upsert',m})}
   else if(b.dataset.a==='renew'){renew(m);q({a:'upsert',m})}
   else if(b.dataset.a==='del'){if(!confirm('Delete '+m.name+' ('+m.card+')? This cannot be undone.'))return;db.members=db.members.filter(x=>x!==m);q({a:'delete',id:m.id})}
@@ -266,11 +302,21 @@ setInterval(flush,30000);
 addEventListener('online',flush);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 
-setDefaults();render();
-setStatus(sync.url?'':'Not connected. Data is only in this browser');
-flush();
-</script>
-</body>
-</html>"""
-
-components.html(html_code, height=950, scrolling=True)
+/* ---- Customer view: plans and digital card ---- */
+const BEN={Basic:['No service charge for a year','Valid for one registered bike'],
+  Member:['No service charge for a year','Priority slot and free quick check','Valid for one registered bike'],
+  Gold:['No service charge for a year','Up to 8% off on all parts','Priority slot and free quick check']};
+function ccard(t,d){d=d||{};const no=d.card||CFG.prefix[t]+'-0001';
+  return `<div class="cc ${t}"><svg class="deco" viewBox="0 0 340 214" preserveAspectRatio="none" aria-hidden="true"><circle class="rg" cx="328" cy="206" r="120"/><circle class="rg" cx="328" cy="206" r="90"/><polygon class="sp" points="170,0 184,0 154,50 140,50"/><polygon class="sp" points="192,0 200,0 170,50 162,50"/><polygon class="sp" points="208,0 212,0 182,50 178,50"/></svg>
+  <div class="hd"><div><b class="ti">Seema TVS</b><span class="su">Service card</span><div class="ln"></div></div><div><i class="pill">${t}</i><span class="no">No. ${esc(no)}</span></div></div>
+  <ul class="bn">${BEN[t].map(x=>'<li>'+x+'</li>').join('')}</ul>
+  <div class="fl"><div class="w"><small>Name</small><b>${esc(d.name||'')}</b></div><div><small>Bike no.</small><b>${esc(d.bike||'')}</b></div><div><small>Valid till</small><b>${esc(d.expiry||'')}</b></div></div>
+  <div class="ft">Near Hydel Main Road, Sampurna Nagar \u00b7 8052751476</div></div>`}
+function openOv(h){const o=$('#ov');o.innerHTML='<button class="x" type="button" onclick="closeOv()">Close</button>'+h;o.classList.add('on');o.scrollTop=0}
+function closeOv(){$('#ov').classList.remove('on')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+function showPlans(){const p=CFG.prices;
+  openOv('<h2>Seema TVS service cards</h2><p class="lead">One card, a full year of free service charge.</p>'
+  +['Member','Gold'].map((t,i)=>`<div class="plan" style="--d:${.1+i*.25}s">${ccard(t)}<div class="pr"><b>\u20b9${p[t].new}</b> a year<span>Renew before expiry for \u20b9${p[t].renew}</span></div></div>`).join(''))}
+function showCard(m){const s=status(m)[0];
+  openOv('<h2>Your service card</h2><di
