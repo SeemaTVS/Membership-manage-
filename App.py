@@ -1,3 +1,5 @@
+import streamlit as st
+import streanlit.components.v1 as components
 <!DOCTYPE html>
 <html lang="en">
 <head>
