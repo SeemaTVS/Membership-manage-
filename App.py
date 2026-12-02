@@ -321,4 +321,4 @@ function showPlans(){const p=CFG.prices;
   openOv('<h2>Seema TVS service cards</h2><p class="lead">One card, a full year of free service charge.</p>'
   +['Member','Gold'].map((t,i)=>`<div class="plan" style="--d:${.1+i*.25}s">${ccard(t)}<div class="pr"><b>\u20b9${p[t].new}</b> a year<span>Renew before expiry for \u20b9${p[t].renew}</span></div></div>`).join(''))}
 function showCard(m){const s=status(m)[0];
-  openOv('<h2>Your service card</h2><di
+  openOv('<h2>Your service card</h2><di"""
